@@ -621,6 +621,8 @@ class _DynamicIsland extends StatelessWidget {
                     flashTau: flashTau,
                     glowStrength: glowStrength,
                     pointerDy: pointerDy,
+                    labelFontFamily:
+                        DefaultTextStyle.of(context).style.fontFamily,
                   ),
                 ),
               ),
@@ -781,6 +783,7 @@ class _RulerPainter extends CustomPainter {
     required this.flashTau,
     required this.glowStrength,
     required this.pointerDy,
+    this.labelFontFamily,
   });
 
   final double offset;
@@ -794,6 +797,7 @@ class _RulerPainter extends CustomPainter {
   final double flashTau;
   final double glowStrength;
   final double pointerDy;
+  final String? labelFontFamily;
 
   static const _labelEvery = 5;
 
@@ -914,6 +918,7 @@ class _RulerPainter extends CustomPainter {
                   : (Paint()
                     ..color = lblCol.withValues(alpha: lblOpacity)
                     ..maskFilter = edgeBlur),
+              fontFamily: labelFontFamily,
               fontSize: 15,
               fontWeight: FontWeight.w600,
               fontFeatures: const [FontFeature.tabularFigures()],
